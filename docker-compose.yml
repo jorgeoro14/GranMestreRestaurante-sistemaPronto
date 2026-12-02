@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17
+    container_name: granmestre-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Polacamala1812
+      POSTGRES_DB: restaurante
+    ports:
+      - "5432:5432"
+    volumes:
+      - granmestre-db-data:/var/lib/postgresql/data
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+      - ./backend/database/dados-iniciais.sql:/docker-entrypoint-initdb.d/2-dados-iniciais.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  granmestre-db-data:
